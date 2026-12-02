@@ -1,0 +1,24 @@
+name: Notify Connect
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+  release:
+    types: [published]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Post the event to Connect
+        run: node examples/github-bot/notify.mjs
+        env:
+          CC_CONNECT_URL: ${{ secrets.CC_CONNECT_URL }}
+          CC_CONNECT_TOKEN: ${{ secrets.CC_CONNECT_TOKEN }}
+          CC_CONNECT_ROOM: engineering
